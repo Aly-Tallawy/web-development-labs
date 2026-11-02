@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="calc">
+
+    <header class="calc__head">
+      <h1>Calculator</h1>
+    </header>
+
+    <section class="screen" aria-label="Display">
+      <p id="expression" class="screen__expression"></p>
+      <p id="value" class="screen__value" data-size="lg" role="status" aria-live="polite">0</p>
+    </section>
+
+    <section id="keys" class="keys" aria-label="Calculator keys">
+      <button class="key key--fn" data-action="clear">C</button>
+      <button class="key key--fn" data-action="backspace" aria-label="Backspace">⌫</button>
+      <button class="key key--fn" data-action="percent" aria-label="Percent">%</button>
+      <button class="key key--op" data-operator="/" aria-label="Divide">÷</button>
+
+      <button class="key" data-digit="7">7</button>
+      <button class="key" data-digit="8">8</button>
+      <button class="key" data-digit="9">9</button>
+      <button class="key key--op" data-operator="*" aria-label="Multiply">×</button>
+
+      <button class="key" data-digit="4">4</button>
+      <button class="key" data-digit="5">5</button>
+      <button class="key" data-digit="6">6</button>
+      <button class="key key--op" data-operator="-" aria-label="Subtract">−</button>
+
+      <button class="key" data-digit="1">1</button>
+      <button class="key" data-digit="2">2</button>
+      <button class="key" data-digit="3">3</button>
+      <button class="key key--op" data-operator="+" aria-label="Add">+</button>
+
+      <button class="key key--fn" data-action="sign" aria-label="Plus or minus">±</button>
+      <button class="key" data-digit="0">0</button>
+      <button class="key" data-action="decimal" aria-label="Decimal point">.</button>
+      <button class="key key--equals" data-action="equals" aria-label="Equals">=</button>
+    </section>
+
+    <section class="tape-wrap">
+      <h2>Paper tape</h2>
+      <ul id="tape" class="tape"></ul>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

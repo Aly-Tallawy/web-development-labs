@@ -1,0 +1,171 @@
+:root {
+  --ink: #1d1a2f;
+  --paper: #fff3dc;
+  --card: #fffdf7;
+  --lcd: #d3f5e2;
+  --coral: #ff7a63;
+  --butter: #ffd166;
+  --mint: #5fe0a8;
+  --font-ui: "Space Grotesk", system-ui, sans-serif;
+  --font-num: "Space Mono", "Courier New", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(29, 26, 47, 0.18) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.calc {
+  width: min(100%, 360px);
+  padding: 18px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.calc__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.calc__head h1 {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.screen {
+  padding: 10px 16px 12px;
+  background: var(--lcd);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  text-align: right;
+  font-family: var(--font-num);
+}
+
+.screen p { margin: 0; }
+
+.screen__expression {
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  opacity: 0.65;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.screen__value {
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: font-size 0.12s;
+}
+
+.screen__value[data-size="lg"] { font-size: 2.6rem; }
+.screen__value[data-size="sm"] { font-size: 2rem; }
+.screen__value[data-size="xs"] { font-size: 1.5rem; }
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.key {
+  padding: 14px 0;
+  font: 700 1.3rem var(--font-ui);
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+
+.key:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.key:active,
+.key.is-pressed {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.key:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+.key--fn     { background: var(--butter); }
+.key--op     { background: var(--coral); }
+.key--equals { background: var(--mint); }
+
+.key--op.is-active {
+  background: var(--ink);
+  color: var(--coral);
+}
+
+.tape-wrap { margin-top: 20px; }
+
+.tape-wrap h2 {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.tape {
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px;
+  background: #fff;
+  border: 2px dashed var(--ink);
+  border-radius: 10px;
+  font: 0.82rem var(--font-num);
+  text-align: right;
+}
+
+.tape li {
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+  border-bottom: 1px dotted rgba(29, 26, 47, 0.35);
+  animation: print 0.25s ease-out;
+}
+
+.tape li:last-child { border-bottom: none; }
+
+.tape:empty::before {
+  content: "Nothing yet. Press = to print a line.";
+  display: block;
+  padding: 4px 0;
+  text-align: center;
+  opacity: 0.5;
+}
+
+@keyframes print {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
